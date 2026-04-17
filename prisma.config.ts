@@ -1,17 +1,5 @@
 import { defineConfig } from 'prisma/config'
-import { createClient } from '@libsql/client'
-import { PrismaLibSql } from '@prisma/adapter-libsql'
 
 export default defineConfig({
   schema: './prisma/schema.prisma',
-  earlyAccess: true,
-  datasource: {
-    adapter: () => {
-      const client = createClient({
-        url: process.env.DATABASE_URL!,
-        authToken: process.env.TURSO_AUTH_TOKEN!,
-      })
-      return new PrismaLibSql(client)
-    },
-  },
 })

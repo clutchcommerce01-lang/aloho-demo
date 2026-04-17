@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ─── Fuentes ─────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Lato';
+  src: url('/fonts/Lato-Light.ttf') format('truetype');
+  font-weight: 300; font-display: swap;
+}
+@font-face {
+  font-family: 'Lato';
+  src: url('/fonts/Lato-Regular.ttf') format('truetype');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Lato';
+  src: url('/fonts/Lato-Bold.ttf') format('truetype');
+  font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: 'Lato';
+  src: url('/fonts/Lato-LightItalic.ttf') format('truetype');
+  font-weight: 300; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'MagicalTime';
+  src: url('/fonts/MagicalTime.otf') format('opentype');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'MagicalTimeScript';
+  src: url('/fonts/MagicalTimeScript.otf') format('opentype');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'TuttiFrutti';
+  src: url('/fonts/TuttiFrutti.otf') format('opentype');
+  font-weight: 400; font-display: swap;
+}
+
+/* ─── Theme tokens (Tailwind v4) ──────────────────────────── */
+@theme {
+  --font-lato: 'Lato', sans-serif;
+  --font-magical: 'MagicalTime', serif;
+  --font-magical-sc: 'MagicalTimeScript', serif;
+  --font-tutti: 'TuttiFrutti', sans-serif;
+
+  --color-brand-teal:   #3baea9;
+  --color-brand-teal-d: #2d8a86;
+  --color-brand-teal-l: #5aeece;
+  --color-brand-cyan:   #2afff2;
+  --color-brand-pink:   #f44486;
+  --color-brand-pink-d: #d13070;
+  --color-brand-lime:   #d2f777;
+  --color-brand-yellow: #ffe278;
+  --color-brand-salmon: #f88f76;
+  --color-brand-dark:   #1a1a2e;
+  --color-brand-dark-s: #2d2d44;
+}
+
+/* ─── Variables CSS ───────────────────────────────────────── */
+:root {
+  --teal:       #3baea9;
+  --teal-dark:  #2d8a86;
+  --teal-light: #5aeece;
+  --cyan:       #2afff2;
+  --pink:       #f44486;
+  --pink-dark:  #d13070;
+  --lime:       #d2f777;
+  --yellow:     #ffe278;
+  --salmon:     #f88f76;
+  --dark:       #1a1a2e;
+  --dark-soft:  #2d2d44;
+  --gray:       #6b7280;
+  --gray-light: #f3f4f6;
+  --white:      #ffffff;
+}
+
+/* ─── Base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-lato);
+  color: var(--dark);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ─── Tipografías ─────────────────────────────────────────── */
+.font-magical    { font-family: var(--font-magical); }
+.font-magical-sc { font-family: var(--font-magical-sc); }
+.font-tutti      { font-family: var(--font-tutti); }
+
+/* ─── Botones ─────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 700; color: white;
+  background: var(--pink); transition: all 0.3s; cursor: pointer; border: none;
+  font-family: var(--font-lato); font-size: 1rem;
+}
+.btn-primary:hover {
+  background: var(--pink-dark); transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(244,68,134,0.4);
+}
+.btn-teal {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 700; color: white;
+  background: var(--teal); transition: all 0.3s; cursor: pointer; border: none;
+  font-family: var(--font-lato); font-size: 1rem;
+}
+.btn-teal:hover {
+  background: var(--teal-dark); transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59,174,169,0.4);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 700;
+  background: transparent; border: 2px solid var(--teal); color: var(--teal);
+  transition: all 0.3s; cursor: pointer; font-family: var(--font-lato); font-size: 1rem;
+}
+.btn-outline:hover { background: var(--teal); color: white; transform: translateY(-2px); }
+.btn-outline-white {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 700;
+  background: transparent; border: 2px solid white; color: white;
+  transition: all 0.3s; cursor: pointer; font-family: var(--font-lato); font-size: 1rem;
+}
+.btn-outline-white:hover { background: white; color: var(--teal); }
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.875rem; }
+.btn-lg { padding: 1rem 2.25rem; font-size: 1.125rem; }
+
+/* ─── Inputs ──────────────────────────────────────────────── */
+.input {
+  width: 100%; padding: 0.75rem 1rem; border-radius: 0.75rem;
+  border: 1.5px solid #e5e7eb; font-family: var(--font-lato);
+  background: white; transition: all 0.2s; outline: none; color: var(--dark);
+  font-size: 1rem;
+}
+.input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(59,174,169,0.15); }
+.input-error { border-color: var(--pink) !important; }
+
+/* ─── Gradientes ──────────────────────────────────────────── */
+.gradient-brand { background: linear-gradient(135deg, var(--teal) 0%, var(--pink) 100%); }
+.gradient-fresh { background: linear-gradient(135deg, var(--lime) 0%, var(--cyan) 100%); }
+.gradient-warm  { background: linear-gradient(135deg, var(--yellow) 0%, var(--salmon) 100%); }
+.gradient-hero  { background: linear-gradient(150deg, #1a1a2e 0%, #2d2d44 50%, #1e4a48 100%); }
+
+/* ─── Secciones ───────────────────────────────────────────── */
+.section { padding: 4rem 0; }
+@media (min-width: 768px) { .section { padding: 6rem 0; } }
+
+.section-title {
+  font-family: var(--font-magical);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center; margin-bottom: 1rem; color: var(--dark); line-height: 1.2;
+}
+.section-subtitle {
+  color: var(--gray); text-align: center; font-size: 1.1rem;
+  margin-bottom: 3rem; max-width: 40rem; margin-left: auto; margin-right: auto;
+}
+
+/* ─── Cards ───────────────────────────────────────────────── */
+.card {
+  background: white; border-radius: 1.25rem; border: 1px solid #f0f0f0;
+  overflow: hidden; transition: all 0.3s;
+}
+.card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08); transform: translateY(-4px); }
+
+/* ─── Badges ──────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 0.2rem 0.75rem; border-radius: 9999px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.badge-teal   { background: rgba(59,174,169,0.1);  color: var(--teal); }
+.badge-pink   { background: rgba(244,68,134,0.1);  color: var(--pink); }
+.badge-lime   { background: rgba(210,247,119,0.4); color: #4a6600; }
+.badge-yellow { background: rgba(255,226,120,0.4); color: #7a5a00; }
+.badge-red    { background: rgba(239,68,68,0.1);   color: #dc2626; }
+
+/* ─── Nav links ───────────────────────────────────────────── */
+.nav-link {
+  font-weight: 500; color: var(--dark); transition: color 0.2s;
+  position: relative; text-decoration: none;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--pink); transition: width 0.3s;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-link:hover { color: var(--teal); }
+
+/* ─── Product image ───────────────────────────────────────── */
+.product-img-wrapper {
+  position: relative; overflow: hidden; background: #f8f8f8; aspect-ratio: 1;
+}
+.product-img-wrapper img {
+  width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+}
+.product-img-wrapper:hover img { transform: scale(1.05); }
+
+/* ─── WhatsApp flotante ───────────────────────────────────── */
+.whatsapp-float {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;
+  width: 3.5rem; height: 3.5rem; border-radius: 9999px;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5); transition: all 0.3s; color: white;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+
+/* ─── Hero overlay ────────────────────────────────────────── */
+.hero-overlay {
+  background: linear-gradient(
+    to right,
+    rgba(26,26,46,0.88) 0%,
+    rgba(26,26,46,0.55) 55%,
+    rgba(26,26,46,0.1) 100%
+  );
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* ─── Animaciones ─────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.animate-fade-up  { animation: fadeUp 0.6s ease forwards; }
+.animate-float    { animation: floatAnim 4s ease-in-out infinite; }
+.animate-spin-slow{ animation: spin-slow 8s linear infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 0.5rem;
+}
+
+/* ─── Form error msg ──────────────────────────────────────── */
+.error-msg { color: var(--pink); font-size: 0.8rem; margin-top: 0.25rem; }
+
+/* ─── Steps ───────────────────────────────────────────────── */
+.step-active { background: var(--teal); color: white; }
+.step-done   { background: var(--lime); color: #4a6600; }
+.step-idle   { background: #f0f0f0; color: var(--gray); }
+
+/* ─── Quantity input ──────────────────────────────────────── */
+.qty-btn {
+  width: 2rem; height: 2rem; border-radius: 50%; border: 1.5px solid #e5e7eb;
+  background: white; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s; font-size: 1rem; font-weight: 700; color: var(--dark);
+}
+.qty-btn:hover { border-color: var(--teal); color: var(--teal); background: rgba(59,174,169,0.05); }

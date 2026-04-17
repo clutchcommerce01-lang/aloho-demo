@@ -1,11 +1,17 @@
-import path from 'node:path';
-import { defineConfig } from 'prisma/config';
-
-const dbPath = path.join(process.cwd(), 'prisma', 'dev.db');
+import { defineConfig } from 'prisma/config'
+import { createClient } from '@libsql/client'
+import { PrismaLibSQL } from '@prisma/adapter-libsql'
 
 export default defineConfig({
   schema: './prisma/schema.prisma',
+  earlyAccess: true,
   datasource: {
-    url: `file:${dbPath}`,
+    adapter: () => {
+      const client = createClient({
+        url: process.env.DATABASE_URL!,
+        authToken: process.env.TURSO_AUTH_TOKEN!,
+      })
+      return new PrismaLibSQL(client)
+    },
   },
-});
+})
